@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  --bg: #0c0c0e;
+  --bg-subtle: #101013;
+  --surface: #141418;
+  --surface-elevated: #1b1b20;
+  --ink: #eceae4;
+  --ink-secondary: #b4b1a9;
+  --ink-muted: #7c7a74;
+  --border: rgba(236, 234, 228, 0.08);
+  --border-strong: rgba(236, 234, 228, 0.16);
+  --accent: #c8a97e;
+  --accent-glow: rgba(200, 169, 126, 0.08);
+  --accent-soft: rgba(200, 169, 126, 0.1);
+  --accent-ink: #111113;
+  --grid-line: rgba(236, 234, 228, 0.03);
+  --glass: rgba(12, 12, 14, 0.86);
+}
+
+[data-theme="light"] {
+  --bg: #f4f1ea;
+  --bg-subtle: #ece8df;
+  --surface: #faf8f4;
+  --surface-elevated: #ffffff;
+  --ink: #161614;
+  --ink-secondary: #43423d;
+  --ink-muted: #74726a;
+  --border: rgba(22, 22, 20, 0.09);
+  --border-strong: rgba(22, 22, 20, 0.18);
+  --accent: #8c6a3f;
+  --accent-glow: rgba(140, 106, 63, 0.07);
+  --accent-soft: rgba(140, 106, 63, 0.1);
+  --accent-ink: #ffffff;
+  --grid-line: rgba(22, 22, 20, 0.035);
+  --glass: rgba(244, 241, 234, 0.88);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    overflow-x: hidden;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-ink);
+  }
+}
+
+.font-display {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.font-serif-editorial {
+  font-family: "Instrument Serif", Georgia, serif;
+}
+
+.font-sans-body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", monospace;
+}
+
+/* Widescreen Studio Container (eliminates awkward side voids on 1920px+ displays) */
+.container-studio {
+  width: 100%;
+  max-width: 1680px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .container-studio {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container-studio {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+}
+
+/* Subtle Architectural Grid */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Outlined Kinetic Display Stroke */
+.text-stroke-ink {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--border-strong);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Marquee Infinite Animation */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 38s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 42s linear infinite;
+}
+
+.pause-on-hover:hover .animate-marquee-left,
+.pause-on-hover:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none;
+  }
+}
+
+/* Executive CV Print Styles */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-sheet {
+    position: static !important;
+    max-height: none !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}
